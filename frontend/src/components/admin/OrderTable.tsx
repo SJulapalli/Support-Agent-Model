@@ -69,7 +69,11 @@ export default function OrderTable() {
             <tr
               key={order.id}
               data-testid={`order-row-${order.id}`}
+              role="link"
+              tabIndex={0}
+              aria-label={`Order ${order.id} — ${order.customerName} — ${order.status}`}
               onClick={() => navigate(`/admin/orders/${order.id}`)}
+              onKeyDown={(e) => e.key === 'Enter' && navigate(`/admin/orders/${order.id}`)}
               style={{ borderBottom: '1px solid #eee', cursor: 'pointer' }}
             >
               <td style={{ padding: 8 }}>#{order.id}</td>

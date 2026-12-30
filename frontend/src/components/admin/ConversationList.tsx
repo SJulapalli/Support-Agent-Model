@@ -55,7 +55,11 @@ export default function ConversationList() {
           {conversations.map((c) => (
             <tr
               key={c.conversationId}
+              role="link"
+              tabIndex={0}
+              aria-label={`Conversation ${c.conversationId.slice(0, 8)} — ${c.escalated ? 'Escalated' : 'Resolved'}`}
               onClick={() => handleRowClick(c)}
+              onKeyDown={(e) => e.key === 'Enter' && handleRowClick(c)}
               style={{ borderBottom: '1px solid #eee', cursor: 'pointer' }}
             >
               <td style={{ padding: 8, fontFamily: 'monospace', fontSize: 12, color: '#666' }}>

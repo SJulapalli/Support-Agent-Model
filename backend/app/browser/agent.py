@@ -126,11 +126,12 @@ async def _execute_action(page, action: dict) -> str:
     match action_name:
         case "navigate":
             url = action["url"]
-            # Support relative URLs by joining to the site base
             if not url.startswith("http"):
+                from urllib.parse import urlparse
                 site = active_site()
-                base = site.start_url.rstrip("/")
-                url = f"{base}/{url.lstrip('/')}"
+                parsed = urlparse(site.start_url)
+                origin = f"{parsed.scheme}://{parsed.netloc}"
+                url = f"{origin}/{url.lstrip('/')}"
             await page.goto(url, wait_until="networkidle")
 
         case "click":

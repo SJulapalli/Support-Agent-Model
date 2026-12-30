@@ -115,7 +115,7 @@ async def snapshot(page: Page) -> str:
             lines.push('[' + ref + '] ' + role + ' "' + name + '"' + statePart);
         });
 
-        const header = '=== Page: ' + document.title + ' (' + window.location.pathname + ') ===';
+        const header = '=== Page: ' + document.title + ' (' + window.location.href + ') ===';
         const bodyText = document.body.innerText.trim().slice(0, 3000);
         const interactive = '=== Interactive Elements (act on these by [ref]) ===\\n' + lines.join('\\n');
         return header + '\\n\\n' + bodyText + '\\n\\n' + interactive;
